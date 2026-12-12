@@ -1,0 +1,36 @@
+# === Секреты и локальные скрипты деплоя (НИКОГДА не коммитить!) ===
+push_to_github.ps1
+git.txt
+*.local.ps1
+.env
+.env.*
+
+# === Временные файлы, бэкапы и логи ===
+*.orig
+*.bak
+*.tmp
+*.log
+*.swp
+Thumbs.db
+Desktop.ini
+
+# === Сборка C / MinGW-w64 (src/) ===
+src/*.o
+src/*.obj
+src/asmtest.exe
+src/vpn_proxy_daemon.exe
+src/VpnKillUI.exe
+
+# === Сборка .NET / C# WPF (src/ui/) ===
+src/ui/bin/
+src/ui/obj/
+.vs/
+*.user
+*.suo
+*.cache
+
+# === Опционально: убрать готовые бинарники из корня ===
+# Если хочешь хранить только исходники, а .exe/.dll выкладывать в GitHub Releases,
+# раскомментируй следующие две строки:
+# *.exe
+# *.dll

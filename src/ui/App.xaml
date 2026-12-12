@@ -1,0 +1,198 @@
+<Application x:Class="VpnKillUI.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+  <Application.Resources>
+    <ResourceDictionary>
+
+      <!-- palette -->
+      <Color x:Key="BgDeep">#FF090B11</Color>
+      <Color x:Key="GlowViolet">#FF7C3AED</Color>
+      <Color x:Key="GlowCyan">#FF06B6D4</Color>
+
+      <SolidColorBrush x:Key="TextPrimary"  Color="#FFE9EEF7"/>
+      <SolidColorBrush x:Key="TextMuted"    Color="#FF8A97AD"/>
+      <SolidColorBrush x:Key="TextFaint"    Color="#FF5C6880"/>
+
+      <SolidColorBrush x:Key="Good"    Color="#FF34D399"/>
+      <SolidColorBrush x:Key="Warn"    Color="#FFFBBF24"/>
+      <SolidColorBrush x:Key="Bad"     Color="#FFF87171"/>
+      <SolidColorBrush x:Key="Idle"    Color="#FF7A879C"/>
+      <SolidColorBrush x:Key="Accent"  Color="#FF8B5CF6"/>
+
+      <SolidColorBrush x:Key="CardFill"   Color="#14FFFFFF"/>
+      <SolidColorBrush x:Key="CardStroke" Color="#1FFFFFFF"/>
+      <SolidColorBrush x:Key="CardHover"  Color="#1FFFFFFF"/>
+
+      <FontFamily x:Key="UiFont">Segoe UI Variable Display, Segoe UI</FontFamily>
+      <FontFamily x:Key="MonoFont">Cascadia Mono, Consolas, Courier New</FontFamily>
+
+      <!-- card -->
+      <Style x:Key="Card" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource CardFill}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource CardStroke}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="16"/>
+        <Setter Property="Padding" Value="18"/>
+      </Style>
+
+      <!-- section caption -->
+      <Style x:Key="Caption" TargetType="TextBlock">
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource TextFaint}"/>
+        <Setter Property="Margin" Value="0,0,0,10"/>
+      </Style>
+
+      <!-- Font and colour are inherited from the Window on purpose: an
+           implicit setter here would beat inheritance and stop buttons
+           from switching to the icon font for their glyphs. -->
+      <Style TargetType="TextBlock">
+        <Setter Property="TextOptions.TextFormattingMode" Value="Ideal"/>
+      </Style>
+
+      <!-- pill button -->
+      <Style x:Key="Pill" TargetType="Button">
+        <Setter Property="FontFamily" Value="{StaticResource UiFont}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <Border x:Name="b" CornerRadius="11" Padding="18,9"
+                      Background="#18FFFFFF" BorderBrush="#24FFFFFF" BorderThickness="1">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="b" Property="Background" Value="#2AFFFFFF"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                  <Setter TargetName="b" Property="Background" Value="#10FFFFFF"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                  <Setter TargetName="b" Property="Opacity" Value="0.35"/>
+                  <Setter Property="Cursor" Value="Arrow"/>
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <!-- close / minimise glyph -->
+      <Style x:Key="Glyph" TargetType="Button">
+        <Setter Property="Foreground" Value="{StaticResource TextMuted}"/>
+        <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+        <Setter Property="FontSize" Value="10"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="Button">
+              <Border x:Name="b" Background="Transparent" CornerRadius="8"
+                      Width="34" Height="28">
+                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="b" Property="Background" Value="#22FFFFFF"/>
+                  <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <!-- toggle switch -->
+      <Style x:Key="Switch" TargetType="CheckBox">
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="CheckBox">
+              <StackPanel Orientation="Horizontal">
+                <Border x:Name="track" Width="42" Height="24" CornerRadius="12"
+                        Background="#1AFFFFFF" BorderBrush="#26FFFFFF" BorderThickness="1"
+                        VerticalAlignment="Center">
+                  <Ellipse x:Name="knob" Width="16" Height="16" Fill="#FF8A97AD"
+                           HorizontalAlignment="Left" Margin="3,0,0,0"/>
+                </Border>
+                <ContentPresenter Margin="12,0,0,0" VerticalAlignment="Center"/>
+              </StackPanel>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                  <Setter TargetName="track" Property="Background" Value="#668B5CF6"/>
+                  <Setter TargetName="track" Property="BorderBrush" Value="#AA8B5CF6"/>
+                  <Setter TargetName="knob" Property="Fill" Value="#FFFFFFFF"/>
+                  <Setter TargetName="knob" Property="HorizontalAlignment" Value="Right"/>
+                  <Setter TargetName="knob" Property="Margin" Value="0,0,3,0"/>
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                  <Setter TargetName="track" Property="BorderBrush" Value="#55FFFFFF"/>
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <!-- text field -->
+      <Style x:Key="Field" TargetType="TextBox">
+        <Setter Property="FontFamily" Value="{StaticResource MonoFont}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Foreground" Value="{StaticResource TextPrimary}"/>
+        <Setter Property="CaretBrush" Value="{StaticResource Accent}"/>
+        <Setter Property="SelectionBrush" Value="{StaticResource Accent}"/>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="TextBox">
+              <Border x:Name="b" CornerRadius="10" Padding="12,8"
+                      Background="#12FFFFFF" BorderBrush="#20FFFFFF" BorderThickness="1">
+                <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center"/>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                  <Setter TargetName="b" Property="BorderBrush" Value="#998B5CF6"/>
+                  <Setter TargetName="b" Property="Background" Value="#1AFFFFFF"/>
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+      <!-- thin scrollbar -->
+      <Style TargetType="ScrollBar">
+        <Setter Property="Width" Value="6"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="ScrollBar">
+              <Track x:Name="PART_Track" IsDirectionReversed="True">
+                <Track.Thumb>
+                  <Thumb>
+                    <Thumb.Template>
+                      <ControlTemplate TargetType="Thumb">
+                        <Border CornerRadius="3" Background="#33FFFFFF"/>
+                      </ControlTemplate>
+                    </Thumb.Template>
+                  </Thumb>
+                </Track.Thumb>
+                <Track.IncreaseRepeatButton>
+                  <RepeatButton Command="ScrollBar.PageDownCommand" Opacity="0" Focusable="False"/>
+                </Track.IncreaseRepeatButton>
+                <Track.DecreaseRepeatButton>
+                  <RepeatButton Command="ScrollBar.PageUpCommand" Opacity="0" Focusable="False"/>
+                </Track.DecreaseRepeatButton>
+              </Track>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Style>
+
+    </ResourceDictionary>
+  </Application.Resources>
+</Application>
