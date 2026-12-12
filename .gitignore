@@ -13,6 +13,8 @@ git.txt
 *.swp
 Thumbs.db
 Desktop.ini
+release/
+*.zip
 
 # === Сборка C / MinGW-w64 (src/) ===
 src/*.o
